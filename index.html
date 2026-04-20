@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" data-size="md">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Issues Research Guide </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:            #FAF6F4;
+    --surface:       #FFFFFF;
+    --border:        #DDD5D3;
+    --text-primary:  #1A1212;
+    --text-secondary:#5A4F4E;
+    --text-muted:    #8A7E7D;
+    --red:           #C52122;
+    --red-dark:      #991819;
+    --red-light:     #FAF0F0;
+    --red-mid:       #E8C4C5;
+    --red-tag:       #7B1314;
+    --font-serif:    'Libre Baskerville', Georgia, serif;
+    --font-sans:     'Source Sans 3', system-ui, sans-serif;
+    --radius:        8px;
+    --card-radius:   10px;
+  }
+
+  html[data-size="sm"] { font-size: 14px; }
+  html[data-size="md"] { font-size: 17px; }
+  html[data-size="lg"] { font-size: 20px; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 1rem;
+    background: var(--red);
+    color: #fff;
+    padding: .4rem .8rem;
+    border-radius: var(--radius);
+    font-size: .85rem;
+    z-index: 100;
+    transition: top .15s;
+  }
+  .skip-link:focus { top: .75rem; }
+
+  /* ── Size bar ───────────────────────────────────────── */
+  .size-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .45rem;
+    padding: .5rem 1.25rem;
+  }
+
+  .size-bar span {
+    font-size: .72rem;
+    color: rgba(255,255,255,.55);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    margin-right: .2rem;
+  }
+
+  .size-btn {
+    border: 1px solid rgba(255,255,255,.35);
+    background: transparent;
+    color: rgba(255,255,255,.8);
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: background .15s, color .15s;
+    line-height: 1;
+    padding: .3rem .65rem;
+  }
+  .size-btn.sm  { font-size: .75rem; }
+  .size-btn.md  { font-size: .875rem; }
+  .size-btn.lg  { font-size: 1rem; }
+  .size-btn:hover  { background: rgba(255,255,255,.15); color: #fff; }
+  .size-btn.active { background: rgba(255,255,255,.25); color: #fff; border-color: rgba(255,255,255,.7); }
+
+  /* ── Main ───────────────────────────────────────────── */
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 2.75rem 1.25rem 4rem;
+  }
+
+  /* ── Section labels ─────────────────────────────────── */
+  .section-label {
+    text-align: center;
+    margin-bottom: 1.6rem;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    padding: .25rem .8rem;
+    border-radius: 3px;
+    margin-bottom: .6rem;
+    background: var(--red-light);
+    color: var(--red-tag);
+    border: 1px solid var(--red-mid);
+  }
+
+  .section-label h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -.01em;
+    line-height: 1.3;
+  }
+
+  .section-label p {
+    font-size: .91rem;
+    color: var(--text-secondary);
+    max-width: 58ch;
+    margin: .5rem auto 0;
+    line-height: 1.6;
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.75rem 0;
+  }
+
+  /* ── Cards ──────────────────────────────────────────── */
+  .card-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+    border-radius: 0 var(--card-radius) var(--card-radius) 0;
+    padding: 1.3rem 1.4rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow .2s;
+  }
+
+  .card:hover {
+    box-shadow: 0 2px 16px rgba(197,33,34,.1);
+  }
+
+  .card-type {
+    font-size: .67rem;
+    font-weight: 600;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: .35rem;
+  }
+
+  .card h3 {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: .5rem;
+    line-height: 1.3;
+  }
+
+  .card p {
+    font-size: .9rem;
+    color: var(--text-secondary);
+    line-height: 1.62;
+    flex: 1;
+    margin-bottom: 1rem;
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-size: .83rem;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    text-decoration: none;
+    padding: .42rem .85rem;
+    border-radius: var(--radius);
+    align-self: flex-start;
+    background: var(--red-light);
+    color: var(--red-tag);
+    border: 1px solid var(--red-mid);
+    transition: background .15s, color .15s, border-color .15s;
+  }
+
+  .card-link:hover {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+  }
+
+  .card-link svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    opacity: .75;
+  }
+
+  @media (max-width: 560px) {
+    .card-grid { grid-template-columns: 1fr; }
+    main { padding: 1.75rem 1rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="size-bar" role="toolbar" aria-label="Text size controls">
+  <span>Text size</span>
+  <button class="size-btn sm" data-size="sm" aria-label="Small text">A&minus;</button>
+  <button class="size-btn md active" data-size="md" aria-label="Medium text">A</button>
+  <button class="size-btn lg" data-size="lg" aria-label="Large text">A+</button>
+</div>
+
+<main id="main-content">
+
+  <section aria-labelledby="db-heading">
+    <div class="section-label">
+      <span class="tag">Start Here</span>
+      <h2 id="db-heading">Library Databases</h2>
+      <p>These databases are your most reliable starting points. They are curated, fact-checked, and accessible through your school library.</p>
+    </div>
+
+    <div class="card-grid">
+
+      <article class="card">
+        <span class="card-type">Issues &amp; Analysis</span>
+        <h3>Issues &amp; Controversies</h3>
+        <p>Covers hundreds of current issues in politics, society, government, and culture using a balanced pro/con format. Each entry provides key facts, historical context, and opposing arguments — strong preparation for a research paper or thesis statement.</p>
+        <a class="card-link" href="https://online.infobaselearning.com/Direct.aspx?pid=WE57&aid=17282" target="_blank" rel="noopener">
+          Open Database
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <span class="card-type">Full-Text Articles &amp; Video</span>
+        <h3>Explora Secondary Schools</h3>
+        <p>Designed specifically for high school students, this EBSCO interface offers topic overviews to help you orient your research, age-appropriate articles, and access to more than 60,000 videos from the Associated Press. A good first stop when you are still defining your focus.</p>
+        <a class="card-link" href="https://research.ebsco.com/c/z7bwvs" target="_blank" rel="noopener">
+          Open Database
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <span class="card-type">Citation Management</span>
+        <h3>NoodleTools</h3>
+        <p>Use NoodleTools to build and organize your bibliography as you gather sources. It generates properly formatted MLA citations and helps you track what you have read — an essential habit for any research project.</p>
+        <a class="card-link" href="https://my.noodletools.com" target="_blank" rel="noopener">
+          Open NoodleTools
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <section aria-labelledby="news-heading">
+    <div class="section-label">
+      <span class="tag">News &amp; Research</span>
+      <h2 id="news-heading">Reputable News Sources &amp; Research Organizations</h2>
+      <p>These sources provide journalism, policy analysis, and human rights documentation. When evaluating any source, ask: who publishes it, how is it funded, and does it cite its evidence?</p>
+    </div>
+
+    <div class="card-grid">
+
+      <article class="card">
+        <span class="card-type">Wire Service</span>
+        <h3>The Associated Press</h3>
+        <p>Founded in 1846, the AP is an independent, nonprofit news agency with bureaus in more than 90 countries. Its reporters are committed to factual, unbiased reporting across all formats. More than half the world's population encounters AP journalism each day.</p>
+        <a class="card-link" href="https://apnews.com" target="_blank" rel="noopener">
+          Visit AP News
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <span class="card-type">Public Broadcaster</span>
+        <h3>BBC News</h3>
+        <p>The BBC (British Broadcasting Corporation) is a publicly funded broadcaster established under a royal charter in 1927. Its mission is to inform, educate, and entertain. BBC News operates bureaus worldwide and offers in-depth coverage of politics, conflict, and international affairs.</p>
+        <a class="card-link" href="https://www.bbc.com/news" target="_blank" rel="noopener">
+          Visit BBC News
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <span class="card-type">Newspaper</span>
+        <h3>The New York Times</h3>
+        <p>Founded in 1851, the Times is one of the most influential newspapers in the United States. It offers extensive coverage of national and international events, including investigative reporting and in-depth analysis of the global issues at the center of this project.</p>
+        <a class="card-link" href="https://www.nytimes.com" target="_blank" rel="noopener">
+          Visit NYT
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <span class="card-type">Newspaper</span>
+        <h3>The Guardian</h3>
+        <p>Founded in Manchester in 1821, The Guardian is a British newspaper with a strong record in investigative and international reporting. It publishes all its journalism online at no cost, including an archive of more than three million articles.</p>
+        <a class="card-link" href="https://www.theguardian.com" target="_blank" rel="noopener">
+          Visit The Guardian
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <span class="card-type">International News Network</span>
+        <h3>Al Jazeera</h3>
+        <p>Based in Doha, Qatar, Al Jazeera is an international news network with broad coverage of the Middle East, Africa, and the Global South. For topics such as the Syrian Civil War, the Taliban, or the Israel-Hamas conflict, it provides perspectives often underrepresented in Western media.</p>
+        <a class="card-link" href="https://www.aljazeera.com" target="_blank" rel="noopener">
+          Visit Al Jazeera
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <span class="card-type">Think Tank &amp; Policy</span>
+        <h3>Council on Foreign Relations</h3>
+        <p>Founded in 1921, CFR is a nonpartisan, independent think tank dedicated to explaining world events and foreign policy. Its Backgrounders provide regularly updated, accessible primers on hundreds of international topics directly relevant to this project.</p>
+        <a class="card-link" href="https://www.cfr.org" target="_blank" rel="noopener">
+          Visit CFR
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <span class="card-type">Human Rights Organization</span>
+        <h3>Human Rights Watch</h3>
+        <p>Founded in 1978, Human Rights Watch is an independent international organization that investigates and reports on human rights abuses in more than 100 countries. Its staff of lawyers, journalists, and country experts documents violations and advocates for accountability. HRW accepts no government funding.</p>
+        <a class="card-link" href="https://www.hrw.org" target="_blank" rel="noopener">
+          Visit HRW
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <span class="card-type">Human Rights Organization</span>
+        <h3>Amnesty International</h3>
+        <p>Founded in London in 1961, Amnesty International is a global movement of more than ten million members in over 150 countries. Its mission is to research and campaign against grave abuses of human rights, entirely independent of any government, political ideology, or economic interest.</p>
+        <a class="card-link" href="https://www.amnesty.org" target="_blank" rel="noopener">
+          Visit Amnesty
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+  (function () {
+    var btns = document.querySelectorAll('.size-btn');
+    var html = document.documentElement;
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        html.setAttribute('data-size', this.getAttribute('data-size'));
+        btns.forEach(function (b) { b.classList.remove('active'); });
+        this.classList.add('active');
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
